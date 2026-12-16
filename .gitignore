@@ -1,0 +1,22 @@
+# Environnement virtuel
+.venv/
+
+# Fichiers générés par Python
+__pycache__/
+*.py[cod]
+
+# Cache de Ruff (formateur / linter)
+.ruff_cache/
+
+# Captures de calibrage (python lecteur_shop.py --calib)
+calib/
+
+# Liste des unités téléchargée depuis Data Dragon (recréée automatiquement)
+cache/
+
+# Éditeurs et système
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

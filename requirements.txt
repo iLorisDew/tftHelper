@@ -1,0 +1,4 @@
+mss>=10.2
+pillow>=10.1
+numpy>=1.26
+pytesseract>=0.3.10
