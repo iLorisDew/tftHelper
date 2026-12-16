@@ -1,0 +1,742 @@
+# Compos du set 19, tirées de MetaTFT (tiers S et A).
+# Filtres : patch 19.2, classé, Platine et plus, 3 derniers jours. Relevé du 16/12/2026.
+#
+# Pour chaque compo :
+#   finale        : le board final
+#   trois_etoiles : les unités à monter 3 étoiles (compos reroll)
+#   a_debloquer   : les unités à débloquer avant de pouvoir les acheter
+#   items         : les items conseillés sur les carries
+#   montee        : à quel stage monter chaque niveau
+#   [[compo.debut]] : le board typique aux niveaux 4 à 7, avec son taux de victoire par round
+#
+# Tu peux modifier ce fichier à la main : retirer une compo, ajouter les tiennes, etc.
+
+[[compo]]
+nom = "Juggernaut Ashe"
+tier = "S"
+style = "Lvl 6"
+difficulte = "facile"
+place_moyenne = 4.08
+taux_victoire = 0.104
+finale = ["Ashe", "Annie", "Lulu", "Taric", "Yorick", "Zac", "Syndra", "Ziggs"]
+trois_etoiles = ["Ashe", "Annie", "Lulu", "Taric", "Ziggs"]
+a_debloquer = ["Ashe", "Lulu", "Zac"]
+montee = { niveau_5 = "3-1", niveau_6 = "3-2", niveau_7 = "5-1", niveau_8 = "6-1", niveau_9 = "6-6" }
+
+[compo.items]
+"Ashe" = ["Deathblade", "Infinity Edge", "Last Whisper"]
+"Annie" = ["Crownguard", "Gargoyle Stoneplate", "Gargoyle Stoneplate"]
+"Lulu" = ["Rabadon's Deathcap", "Spear of Shojin", "Spear of Shojin"]
+"Taric" = ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Taric", "Ziggs", "Annie", "Ashe"]
+victoire_round = 0.573
+
+[[compo.debut]]
+niveau = 5
+unites = ["Taric", "Ziggs", "Annie", "Ashe", "Lulu"]
+victoire_round = 0.638
+
+[[compo.debut]]
+niveau = 6
+unites = ["Taric", "Ziggs", "Annie", "Ashe", "Lulu", "Syndra"]
+victoire_round = 0.677
+
+[[compo.debut]]
+niveau = 7
+unites = ["Taric", "Ziggs", "Annie", "Ashe", "Lulu", "Syndra", "Zac"]
+victoire_round = 0.623
+
+
+[[compo]]
+nom = "Bodyguard Jax"
+tier = "S"
+style = "Lvl 6"
+difficulte = "moyen"
+place_moyenne = 4.13
+taux_victoire = 0.201
+finale = ["Jax", "Seraphine", "Nasus", "Kennen", "Vi", "Leona", "K'Sante", "Lillia"]
+trois_etoiles = ["Jax", "Seraphine", "Nasus", "Kennen", "Lillia"]
+a_debloquer = ["Seraphine"]
+montee = { niveau_5 = "3-1", niveau_6 = "3-3", niveau_7 = "5-1", niveau_8 = "5-5", niveau_9 = "6-3" }
+
+[compo.items]
+"Jax" = ["Bloodthirster", "Spear of Shojin", "Titan's Resolve"]
+"Seraphine" = ["Morellonomicon", "Spear of Shojin", "Void Staff"]
+"Nasus" = ["Crownguard", "Spirit Visage", "Warmog's Armor"]
+"Kennen" = ["Needlessly Large Rod"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Kennen", "Lillia", "Jax", "Seraphine"]
+victoire_round = 0.525
+
+[[compo.debut]]
+niveau = 5
+unites = ["Kennen", "Lillia", "Jax", "Nasus", "Seraphine"]
+victoire_round = 0.571
+
+[[compo.debut]]
+niveau = 6
+unites = ["Kennen", "Lillia", "Jax", "Nasus", "Seraphine", "K'Sante"]
+victoire_round = 0.546
+
+[[compo.debut]]
+niveau = 7
+unites = ["Kennen", "Lillia", "Jax", "Nasus", "Seraphine", "K'Sante", "Leona"]
+victoire_round = 0.732
+
+
+[[compo]]
+nom = "Renegade Qiyana"
+tier = "S"
+style = "Lvl 6"
+difficulte = "moyen"
+place_moyenne = 4.15
+taux_victoire = 0.142
+finale = ["Qiyana", "Evelynn", "Gragas", "Ekko", "Graves", "K'Sante", "Kennen"]
+trois_etoiles = ["Qiyana", "Evelynn", "Gragas", "Ekko"]
+a_debloquer = ["Evelynn"]
+montee = { niveau_5 = "3-1", niveau_6 = "3-2", niveau_7 = "4-5", niveau_8 = "5-6", niveau_9 = "6-5" }
+
+[compo.items]
+"Qiyana" = ["Edge of Night", "Hand Of Justice", "Hand Of Justice"]
+"Evelynn" = ["Nashor's Tooth", "Rabadon's Deathcap", "Striker's Flail"]
+"Gragas" = ["Evenshroud", "Ionic Spark", "Sunfire Cape"]
+"Ekko" = ["Evenshroud", "Ionic Spark", "Sunfire Cape"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Kennen", "Lillia", "Qiyana", "Evelynn"]
+victoire_round = 0.561
+
+[[compo.debut]]
+niveau = 5
+unites = ["Kennen", "Gragas", "Qiyana", "Ekko", "Evelynn"]
+victoire_round = 0.617
+
+[[compo.debut]]
+niveau = 6
+unites = ["Kennen", "Gragas", "Qiyana", "Ekko", "Evelynn", "K'Sante"]
+victoire_round = 0.672
+
+[[compo.debut]]
+niveau = 7
+unites = ["Kennen", "Gragas", "Qiyana", "Ekko", "Evelynn", "K'Sante", "Graves"]
+victoire_round = 0.625
+
+
+[[compo]]
+nom = "Illbeats Draven"
+tier = "A"
+style = "Lvl 7"
+difficulte = "moyen"
+place_moyenne = 4.26
+taux_victoire = 0.164
+finale = ["Draven", "Braum", "Kai'Sa", "Swain", "Vayne", "Illaoi", "Olaf"]
+trois_etoiles = ["Draven", "Braum", "Kai'Sa", "Swain", "Illaoi"]
+a_debloquer = ["Vayne"]
+montee = { niveau_5 = "3-1", niveau_6 = "3-2", niveau_7 = "3-6", niveau_8 = "5-6", niveau_9 = "6-5" }
+
+[compo.items]
+"Draven" = ["Infinity Edge", "Spear of Shojin", "Striker's Flail"]
+"Braum" = ["Crownguard", "Gargoyle Stoneplate", "Spirit Visage"]
+"Kai'Sa" = ["Guinsoo's Rageblade", "Kraken's Fury", "Last Whisper"]
+"Swain" = ["Crownguard", "Gargoyle Stoneplate", "Warmog's Armor"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Gnar", "Sett", "Illaoi", "Draven"]
+victoire_round = 0.592
+
+[[compo.debut]]
+niveau = 5
+unites = ["Olaf", "Illaoi", "Braum", "Draven", "Kai'Sa"]
+victoire_round = 0.58
+
+[[compo.debut]]
+niveau = 6
+unites = ["Olaf", "Illaoi", "Braum", "Draven", "Kai'Sa", "Swain"]
+victoire_round = 0.52
+
+[[compo.debut]]
+niveau = 7
+unites = ["Olaf", "Illaoi", "Braum", "Draven", "Kai'Sa", "Swain", "Vayne"]
+victoire_round = 0.609
+
+
+[[compo]]
+nom = "Pentakill Mordekaiser"
+tier = "A"
+style = "Fast 9"
+difficulte = "facile"
+place_moyenne = 4.28
+taux_victoire = 0.145
+finale = ["Mordekaiser", "Yorick", "Mel", "Garen", "Nidalee", "Rell", "Viego", "Karthus", "Olaf"]
+a_debloquer = ["Mordekaiser", "Samira", "Kayle"]
+montee = { niveau_5 = "2-5", niveau_6 = "3-2", niveau_7 = "3-5", niveau_8 = "4-2", niveau_9 = "5-2", niveau_10 = "7-1" }
+
+[compo.items]
+"Mordekaiser" = ["Edge of Night", "Guinsoo's Rageblade", "Slayer Emblem"]
+"Yorick" = ["Gargoyle Stoneplate", "Protector's Vow", "Spirit Visage"]
+"Mel" = ["Blue Buff", "Morellonomicon", "Void Staff"]
+"Garen" = ["Dragon's Claw", "Gargoyle Stoneplate", "Sterak's Gage"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Gnar", "Olaf", "Annie", "Karthus"]
+victoire_round = 0.722
+
+[[compo.debut]]
+niveau = 5
+unites = ["Gnar", "Olaf", "Annie", "Karthus", "Viego"]
+victoire_round = 0.769
+
+[[compo.debut]]
+niveau = 6
+unites = ["Gnar", "Olaf", "Annie", "Karthus", "Samira", "Viego"]
+victoire_round = 0.435
+
+[[compo.debut]]
+niveau = 7
+unites = ["Gnar", "Olaf", "Karthus", "Viego", "Kayle", "Yorick", "Mordekaiser"]
+victoire_round = 0.7
+
+
+[[compo]]
+nom = "Slayer Viego"
+tier = "A"
+style = "Lvl 7"
+difficulte = "facile"
+place_moyenne = 4.28
+taux_victoire = 0.123
+finale = ["Viego", "Amumu", "Briar", "Yasuo", "Yone", "Camille", "Kayn"]
+trois_etoiles = ["Viego", "Amumu", "Briar"]
+a_debloquer = ["Yasuo"]
+montee = { niveau_5 = "2-5", niveau_6 = "3-2", niveau_7 = "3-6", niveau_8 = "6-1", niveau_9 = "7-1" }
+
+[compo.items]
+"Viego" = ["Deathblade", "Infinity Edge", "Striker's Flail"]
+"Amumu" = ["Crownguard", "Gargoyle Stoneplate", "Spirit Visage"]
+"Briar" = ["Deathblade", "Sterak's Gage", "Titan's Resolve"]
+"Yasuo" = ["Hand Of Justice", "Infinity Edge", "Sterak's Gage"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Katarina", "Kayn", "Camille", "Viego"]
+victoire_round = 0.606
+
+[[compo.debut]]
+niveau = 5
+unites = ["Katarina", "Kayn", "Camille", "Amumu", "Viego"]
+victoire_round = 0.741
+
+[[compo.debut]]
+niveau = 6
+unites = ["Katarina", "Kayn", "Camille", "Amumu", "Briar", "Viego"]
+victoire_round = 0.575
+
+[[compo.debut]]
+niveau = 7
+unites = ["Kayn", "Camille", "Amumu", "Briar", "Viego", "Yasuo", "Yone"]
+victoire_round = 0.551
+
+
+[[compo]]
+nom = "Juggernaut Vayne"
+tier = "A"
+style = "Fast 8"
+difficulte = "moyen"
+place_moyenne = 4.28
+taux_victoire = 0.107
+finale = ["Vayne", "Zac", "Graves", "Pyke", "Twisted Fate", "Yorick", "Gnar", "Olaf", "Taric"]
+a_debloquer = ["Vayne", "Zac", "Pyke", "Samira"]
+montee = { niveau_5 = "2-6", niveau_6 = "3-2", niveau_7 = "3-5", niveau_8 = "4-2", niveau_9 = "5-3", niveau_10 = "6-6" }
+
+[compo.items]
+"Vayne" = ["Guinsoo's Rageblade", "Kraken's Fury", "Last Whisper"]
+"Zac" = ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]
+"Graves" = ["Hand Of Justice", "Sterak's Gage", "Striker's Flail"]
+"Pyke" = ["Deathblade", "Edge of Night", "Hand Of Justice"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Gnar", "Olaf", "Taric", "Karthus"]
+victoire_round = 0.634
+
+[[compo.debut]]
+niveau = 5
+unites = ["Gnar", "Olaf", "Taric", "Karthus", "Samira"]
+victoire_round = 0.788
+
+[[compo.debut]]
+niveau = 6
+unites = ["Gnar", "Olaf", "Taric", "Annie", "Karthus", "Samira"]
+victoire_round = 0.558
+
+[[compo.debut]]
+niveau = 7
+unites = ["Gnar", "Olaf", "Taric", "Graves", "Vayne", "Yorick", "Zac"]
+victoire_round = 0.63
+
+
+[[compo]]
+nom = "Jazz Ahri"
+tier = "A"
+style = "Fast 8"
+difficulte = "moyen"
+place_moyenne = 4.29
+taux_victoire = 0.161
+finale = ["Ahri", "Yuumi", "Garen", "Leona", "Smeech", "Galio", "K'Sante", "Illaoi", "Lucian"]
+a_debloquer = ["Smeech", "Ashe"]
+montee = { niveau_5 = "2-5", niveau_6 = "3-2", niveau_7 = "3-6", niveau_8 = "4-2", niveau_9 = "5-5", niveau_10 = "7-1" }
+
+[compo.items]
+"Ahri" = ["Jeweled Gauntlet", "Slayer Emblem", "Spear of Shojin"]
+"Yuumi" = ["Morellonomicon", "Slayer Emblem", "Void Staff"]
+"Garen" = ["Gargoyle Stoneplate", "Sterak's Gage", "Sterak's Gage"]
+"Leona" = ["Crownguard", "Gargoyle Stoneplate", "Spirit Visage"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Gnar", "Olaf", "Annie", "Karthus"]
+victoire_round = 0.646
+
+[[compo.debut]]
+niveau = 5
+unites = ["Taric", "Zoe", "Annie", "Illaoi", "Renekton"]
+victoire_round = 0.712
+
+[[compo.debut]]
+niveau = 6
+unites = ["Taric", "Zoe", "Annie", "Ashe", "Renekton", "Syndra"]
+victoire_round = 0.545
+
+[[compo.debut]]
+niveau = 7
+unites = ["Illaoi", "Lucian", "Galio", "K'Sante", "Ahri", "Garen", "Yuumi"]
+victoire_round = 0.577
+
+
+[[compo]]
+nom = "Swiftstriker Kayle"
+tier = "A"
+style = "Fast 8"
+difficulte = "moyen"
+place_moyenne = 4.32
+taux_victoire = 0.082
+finale = ["Kayle", "Yorick", "Mel", "Locke", "Smeech", "Bard", "Galio", "Swain", "Olaf"]
+a_debloquer = ["Kayle", "Smeech"]
+montee = { niveau_5 = "2-5", niveau_6 = "3-2", niveau_7 = "3-5", niveau_8 = "4-2", niveau_9 = "5-5", niveau_10 = "7-1" }
+
+[compo.items]
+"Kayle" = ["Guinsoo's Rageblade", "Jeweled Gauntlet", "Striker's Flail"]
+"Yorick" = ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]
+"Mel" = ["Morellonomicon", "Spear of Shojin", "Void Staff"]
+"Locke" = ["Edge of Night", "Jeweled Gauntlet", "Rabadon's Deathcap"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Gnar", "Olaf", "Taric", "Karthus"]
+victoire_round = 0.65
+
+[[compo.debut]]
+niveau = 5
+unites = ["Gnar", "Olaf", "Taric", "Annie", "Karthus"]
+victoire_round = 0.742
+
+[[compo.debut]]
+niveau = 6
+unites = ["Gnar", "Olaf", "Taric", "Annie", "Gragas", "Karthus"]
+victoire_round = 0.561
+
+[[compo.debut]]
+niveau = 7
+unites = ["Olaf", "Ziggs", "Bard", "Galio", "Swain", "Kayle", "Yorick"]
+victoire_round = 0.731
+
+
+[[compo]]
+nom = "Choreographer Ahri"
+tier = "A"
+style = "Fast 8"
+difficulte = "moyen"
+place_moyenne = 4.33
+taux_victoire = 0.131
+finale = ["Ahri", "Garen", "Alune", "Leona", "Yone", "K'Sante", "Malzahar", "Viego"]
+a_debloquer = ["Alune"]
+montee = { niveau_5 = "2-5", niveau_6 = "3-2", niveau_7 = "3-5", niveau_8 = "4-2", niveau_9 = "5-6", niveau_10 = "7-2" }
+
+[compo.items]
+"Ahri" = ["Jeweled Gauntlet", "Spear of Shojin", "Striker's Flail"]
+"Garen" = ["Gargoyle Stoneplate", "Sterak's Gage", "Sterak's Gage"]
+"Alune" = ["Blue Buff", "Morellonomicon", "Void Staff"]
+"Leona" = ["Crownguard", "Gargoyle Stoneplate", "Warmog's Armor"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Gnar", "Olaf", "Annie", "Karthus"]
+victoire_round = 0.721
+
+[[compo.debut]]
+niveau = 5
+unites = ["Sett", "Taric", "Zoe", "Annie", "Renekton"]
+victoire_round = 0.747
+
+[[compo.debut]]
+niveau = 6
+unites = ["Lillia", "Neeko", "Gragas", "Ekko", "K'Sante", "Malzahar"]
+victoire_round = 0.39
+
+[[compo.debut]]
+niveau = 7
+unites = ["K'Sante", "Malzahar", "Viego", "Ahri", "Alune", "Garen", "Leona"]
+victoire_round = 0.588
+
+
+[[compo]]
+nom = "Prodigy Malzahar"
+tier = "A"
+style = "Lvl 7"
+difficulte = "facile"
+place_moyenne = 4.34
+taux_victoire = 0.131
+finale = ["Malzahar", "Amumu", "Alune", "Ekko", "Braum", "Lux", "Neeko"]
+trois_etoiles = ["Malzahar", "Amumu", "Ekko", "Braum"]
+a_debloquer = ["Alune"]
+montee = { niveau_5 = "3-1", niveau_6 = "3-2", niveau_7 = "3-6", niveau_8 = "5-6", niveau_9 = "6-6" }
+
+[compo.items]
+"Malzahar" = ["Jeweled Gauntlet", "Rabadon's Deathcap", "Striker's Flail"]
+"Amumu" = ["Gargoyle Stoneplate", "Spirit Visage", "Prodigy Emblem"]
+"Alune" = ["Archangel's Staff", "Red Buff", "Spear of Shojin"]
+"Ekko" = ["Gargoyle Stoneplate", "Protector's Vow", "Warmog's Armor"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Neeko", "Lux", "Amumu", "Malzahar"]
+victoire_round = 0.651
+
+[[compo.debut]]
+niveau = 5
+unites = ["Neeko", "Lux", "Amumu", "Ekko", "Malzahar"]
+victoire_round = 0.66
+
+[[compo.debut]]
+niveau = 6
+unites = ["Neeko", "Lux", "Amumu", "Braum", "Ekko", "Malzahar"]
+victoire_round = 0.627
+
+[[compo.debut]]
+niveau = 7
+unites = ["Neeko", "Lux", "Amumu", "Braum", "Ekko", "Malzahar", "Alune"]
+victoire_round = 0.596
+
+
+[[compo]]
+nom = "Classical Thresh"
+tier = "A"
+style = "Fast 8"
+difficulte = "facile"
+place_moyenne = 4.36
+taux_victoire = 0.115
+finale = ["Thresh", "Jhin", "Vladimir", "Mel", "Smeech", "Galio", "K'Sante", "Lucian", "Nasus"]
+a_debloquer = ["Thresh", "Vladimir", "Smeech", "Samira"]
+montee = { niveau_5 = "2-5", niveau_6 = "3-2", niveau_7 = "3-6", niveau_8 = "4-2", niveau_9 = "5-5", niveau_10 = "7-1" }
+
+[compo.items]
+"Thresh" = ["Gargoyle Stoneplate", "Spirit Visage", "Spirit Visage"]
+"Jhin" = ["Infinity Edge", "Last Whisper", "Slayer Emblem"]
+"Vladimir" = ["Blue Buff", "Morellonomicon", "Slayer Emblem"]
+"Mel" = ["Morellonomicon", "Spear of Shojin", "Void Staff"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Katarina", "Nasus", "Renata Glasc", "Samira"]
+victoire_round = 0.457
+
+[[compo.debut]]
+niveau = 5
+unites = ["Katarina", "Nasus", "Renata Glasc", "Samira", "K'Sante"]
+victoire_round = 0.656
+
+[[compo.debut]]
+niveau = 6
+unites = ["Nasus", "Renata Glasc", "Samira", "Galio", "K'Sante", "Thresh"]
+victoire_round = 0.523
+
+[[compo.debut]]
+niveau = 7
+unites = ["Lucian", "Nasus", "Renata Glasc", "Samira", "Galio", "K'Sante", "Thresh"]
+victoire_round = 0.527
+
+
+[[compo]]
+nom = "Trickshot Vayne"
+tier = "A"
+style = "Fast 8"
+difficulte = "facile"
+place_moyenne = 4.36
+taux_victoire = 0.115
+finale = ["Vayne", "Zac", "Yorick", "Twisted Fate", "Pyke", "Braum", "Draven", "Gnar", "Olaf"]
+a_debloquer = ["Vayne", "Zac", "Pyke", "Samira"]
+montee = { niveau_3 = "1-4", niveau_4 = "2-2", niveau_5 = "2-5", niveau_6 = "3-2", niveau_7 = "3-5", niveau_8 = "4-2", niveau_9 = "5-3", niveau_10 = "6-6" }
+
+[compo.items]
+"Vayne" = ["Giant Slayer", "Guinsoo's Rageblade", "Kraken's Fury"]
+"Zac" = ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]
+"Yorick" = ["Gargoyle Stoneplate", "Spirit Visage", "Steadfast Heart"]
+"Twisted Fate" = ["Guinsoo's Rageblade", "Rabadon's Deathcap", "Void Staff"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Gnar", "Olaf", "Taric", "Karthus"]
+victoire_round = 0.722
+
+[[compo.debut]]
+niveau = 5
+unites = ["Gnar", "Olaf", "Taric", "Karthus", "Samira"]
+victoire_round = 0.825
+
+[[compo.debut]]
+niveau = 6
+unites = ["Gnar", "Olaf", "Taric", "Gragas", "Braum", "Draven"]
+victoire_round = 0.513
+
+[[compo.debut]]
+niveau = 7
+unites = ["Gnar", "Olaf", "Taric", "Braum", "Draven", "Vayne", "Zac"]
+victoire_round = 0.595
+
+
+[[compo]]
+nom = "Trickshot Draven"
+tier = "A"
+style = "Lvl 7"
+difficulte = "moyen"
+place_moyenne = 4.39
+taux_victoire = 0.172
+finale = ["Draven", "Kai'Sa", "Amumu", "Braum", "Vayne", "Gragas", "Gnar"]
+trois_etoiles = ["Draven", "Kai'Sa", "Amumu", "Braum"]
+a_debloquer = ["Vayne"]
+montee = { niveau_5 = "3-1", niveau_6 = "3-2", niveau_7 = "3-6", niveau_8 = "6-1", niveau_9 = "6-6" }
+
+[compo.items]
+"Draven" = ["Blue Buff", "Infinity Edge", "Striker's Flail"]
+"Kai'Sa" = ["Guinsoo's Rageblade", "Kraken's Fury", "Last Whisper"]
+"Amumu" = ["Protector's Vow", "Spirit Visage", "Warmog's Armor"]
+"Braum" = ["Evenshroud", "Spirit Visage", "Warmog's Armor"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Gnar", "Olaf", "Taric", "Draven"]
+victoire_round = 0.489
+
+[[compo.debut]]
+niveau = 5
+unites = ["Gragas", "Amumu", "Braum", "Draven", "Kai'Sa"]
+victoire_round = 0.455
+
+[[compo.debut]]
+niveau = 6
+unites = ["Gnar", "Gragas", "Amumu", "Braum", "Draven", "Kai'Sa"]
+victoire_round = 0.452
+
+[[compo.debut]]
+niveau = 7
+unites = ["Gnar", "Gragas", "Amumu", "Braum", "Draven", "Kai'Sa", "Vayne"]
+victoire_round = 0.578
+
+
+[[compo]]
+nom = "Ionic Spark Jinx"
+tier = "A"
+style = "Fast 8"
+difficulte = "facile"
+place_moyenne = 4.4
+taux_victoire = 0.133
+finale = ["Jinx", "Shyvana", "Gwen", "Aurora", "Miss Fortune", "Leona", "Tibbers", "Annie", "Elise"]
+a_debloquer = ["Jinx", "Gwen", "Tibbers"]
+montee = { niveau_5 = "2-5", niveau_6 = "3-2", niveau_7 = "3-5", niveau_8 = "4-2", niveau_9 = "5-3", niveau_10 = "6-6" }
+
+[compo.items]
+"Jinx" = ["Guinsoo's Rageblade", "Infinity Edge", "Last Whisper"]
+"Shyvana" = ["Gargoyle Stoneplate", "Spirit Visage", "Spirit Visage"]
+"Gwen" = ["Hand Of Justice", "Jeweled Gauntlet", "Nashor's Tooth"]
+"Aurora" = ["Red Buff", "Spear of Shojin", "Void Staff"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Elise", "Yunara", "Ziggs", "Annie"]
+victoire_round = 0.584
+
+[[compo.debut]]
+niveau = 5
+unites = ["Elise", "Yunara", "Annie", "Lux", "Briar"]
+victoire_round = 0.745
+
+[[compo.debut]]
+niveau = 6
+unites = ["Elise", "Yunara", "Annie", "Lux", "Briar", "Swain"]
+victoire_round = 0.667
+
+[[compo.debut]]
+niveau = 7
+unites = ["Elise", "Yunara", "Annie", "Lux", "Briar", "Tibbers", "Jinx"]
+victoire_round = 0.673
+
+
+[[compo]]
+nom = "Jazz Jinx"
+tier = "A"
+style = "Fast 8"
+difficulte = "moyen"
+place_moyenne = 4.42
+taux_victoire = 0.092
+finale = ["Jinx", "Shyvana", "Yuumi", "Mel", "Smeech", "Braum", "Galio", "Annie", "Lucian"]
+a_debloquer = ["Jinx", "Smeech"]
+montee = { niveau_5 = "2-5", niveau_6 = "3-2", niveau_7 = "3-5", niveau_8 = "4-2", niveau_9 = "5-5", niveau_10 = "7-1" }
+
+[compo.items]
+"Jinx" = ["Guinsoo's Rageblade", "Infinity Edge", "Slayer Emblem"]
+"Shyvana" = ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]
+"Yuumi" = ["Jeweled Gauntlet", "Rabadon's Deathcap", "Spear of Shojin"]
+"Mel" = ["Morellonomicon", "Spear of Shojin", "Void Staff"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Elise", "Yunara", "Ziggs", "Annie"]
+victoire_round = 0.575
+
+[[compo.debut]]
+niveau = 5
+unites = ["Elise", "Sett", "Yunara", "Ziggs", "Annie"]
+victoire_round = 0.793
+
+[[compo.debut]]
+niveau = 6
+unites = ["Elise", "Sett", "Yunara", "Ziggs", "Annie", "Braum"]
+victoire_round = 0.575
+
+[[compo.debut]]
+niveau = 7
+unites = ["Elise", "Annie", "Lucian", "Braum", "Galio", "Jinx", "Yuumi"]
+victoire_round = 0.702
+
+
+[[compo]]
+nom = "Gu Feng Xayah"
+tier = "A"
+style = "Fast 9"
+difficulte = "facile"
+place_moyenne = 4.47
+taux_victoire = 0.184
+finale = ["Xayah", "Wukong", "Lee Sin", "Janna", "Dr. Mundo", "Miss Fortune", "Alune", "Leona", "K'Sante"]
+a_debloquer = ["Wukong", "Lee Sin", "Janna", "Alune", "Jinx"]
+montee = { niveau_5 = "2-5", niveau_6 = "3-2", niveau_7 = "3-5", niveau_8 = "4-2", niveau_9 = "5-2", niveau_10 = "6-5" }
+
+[compo.items]
+"Xayah" = ["Scroll of Heavenly Prayer", "Infinity Edge", "Spear of Shojin"]
+"Wukong" = ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]
+"Lee Sin" = ["Bloodthirster", "Edge of Night", "Sterak's Gage"]
+"Janna" = ["Adaptive Helm", "Blue Buff", "Morellonomicon"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Gnar", "Olaf", "Taric", "Karthus"]
+victoire_round = 0.697
+
+[[compo.debut]]
+niveau = 5
+unites = ["Elise", "Sett", "Yunara", "Ziggs", "Annie"]
+victoire_round = 0.679
+
+[[compo.debut]]
+niveau = 6
+unites = ["Elise", "Sett", "Yunara", "Ziggs", "Annie", "Xayah"]
+victoire_round = 0.667
+
+[[compo.debut]]
+niveau = 7
+unites = ["K'Sante", "Alune", "Jinx", "Leona", "Wukong", "Xayah", "Janna"]
+victoire_round = 0.516
+
+
+[[compo]]
+nom = "Trickshot Draven Braum"
+tier = "A"
+style = "Lvl 7"
+difficulte = "moyen"
+place_moyenne = 4.49
+taux_victoire = 0.142
+finale = ["Draven", "Braum", "Kai'Sa", "Yorick", "Gragas", "Gnar", "Olaf"]
+trois_etoiles = ["Draven", "Braum", "Kai'Sa"]
+a_debloquer = []
+montee = { niveau_4 = "2-2", niveau_5 = "3-1", niveau_6 = "3-2", niveau_7 = "3-6", niveau_8 = "5-6", niveau_9 = "6-5" }
+
+[compo.items]
+"Draven" = ["Infinity Edge", "Spear of Shojin", "Striker's Flail"]
+"Braum" = ["Crownguard", "Gargoyle Stoneplate", "Warmog's Armor"]
+"Kai'Sa" = ["Guinsoo's Rageblade", "Kraken's Fury", "Kraken's Fury"]
+"Yorick" = ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Gnar", "Olaf", "Braum", "Draven"]
+victoire_round = 0.603
+
+[[compo.debut]]
+niveau = 5
+unites = ["Gnar", "Olaf", "Braum", "Draven", "Kai'Sa"]
+victoire_round = 0.671
+
+[[compo.debut]]
+niveau = 6
+unites = ["Gnar", "Olaf", "Gragas", "Braum", "Draven", "Kai'Sa"]
+victoire_round = 0.438
+
+[[compo.debut]]
+niveau = 7
+unites = ["Gnar", "Olaf", "Gragas", "Braum", "Draven", "Kai'Sa", "Yorick"]
+victoire_round = 0.615
+
+
+[[compo]]
+nom = "True Damage Senna"
+tier = "A"
+style = "Lvl 7"
+difficulte = "moyen"
+place_moyenne = 4.49
+taux_victoire = 0.142
+finale = ["Senna", "Amumu", "Yasuo", "Ekko", "Akali", "Xayah", "Yone", "Kennen"]
+trois_etoiles = ["Senna", "Amumu", "Ekko"]
+a_debloquer = ["Yasuo", "Akali"]
+montee = { niveau_5 = "3-1", niveau_6 = "3-2", niveau_7 = "3-5", niveau_8 = "5-3", niveau_9 = "6-2" }
+
+[compo.items]
+"Senna" = ["Infinity Edge", "Spear of Shojin", "Spear of Shojin"]
+"Amumu" = ["Crownguard", "Gargoyle Stoneplate", "Spirit Visage"]
+"Yasuo" = ["Hand Of Justice", "Infinity Edge", "Sterak's Gage"]
+"Ekko" = ["Evenshroud", "Sunfire Cape", "Warmog's Armor"]
+
+[[compo.debut]]
+niveau = 4
+unites = ["Kennen", "Lillia", "Qiyana", "Senna"]
+victoire_round = 0.514
+
+[[compo.debut]]
+niveau = 5
+unites = ["Kennen", "Qiyana", "Amumu", "Ekko", "Senna"]
+victoire_round = 0.491
+
+[[compo.debut]]
+niveau = 6
+unites = ["Kennen", "Lucian", "Qiyana", "Amumu", "Ekko", "Senna"]
+victoire_round = 0.396
+
+[[compo.debut]]
+niveau = 7
+unites = ["Kennen", "Qiyana", "Amumu", "Ekko", "Senna", "Xayah", "Yasuo"]
+victoire_round = 0.551

@@ -62,6 +62,13 @@ En haut de `lecteur_shop.py` :
 - `SEUIL_CHANGEMENT` : part des pixels de la bande qui doit changer pour relancer la lecture.
 - `SEUIL_RESSEMBLANCE` : ressemblance minimale entre le texte lu et un nom d'unité.
 
+## Compos
+
+`compos.toml` contient les compos du set 19 classées S et A sur MetaTFT (patch 19.2) : board final,
+unités à monter 3 étoiles, unités à débloquer, items des carries, rythme de montée en niveau et
+board typique aux niveaux 4 à 7. Le fichier se modifie à la main : retire les compos que tu ne
+joues pas, ajoute les tiennes. Il servira à recommander une compo d'après le shop.
+
 ## Fonctionnement
 
 1. `mss` capture uniquement la fine bande de l'écran qui contient les 5 noms.
