@@ -1,0 +1,5 @@
+# Réglages des outils du projet.
+
+[tool.ruff]
+# Version minimale de Python visée : tomllib (lecture de compos.toml) existe depuis la 3.11.
+target-version = "py311"

@@ -44,11 +44,15 @@ def _version_actuelle():
 
 
 def _telecharger_unites(version):
-    """Télécharge les unités d'un patch et ne garde que leurs noms."""
+    """Télécharge les unités d'un patch : dictionnaire nom -> coût en or (1 à 5)."""
     donnees = _telecharger_json(URL_UNITES.format(version=version, langue=LANGUE))
     # "data" associe un identifiant interne ("DA_Olaf19") à chaque unité.
-    # Certaines unités ont deux entrées (Akali, par exemple) : le set { } dédoublonne.
-    return sorted({unite["name"] for unite in donnees["data"].values()})
+    unites = {}
+    for unite in donnees["data"].values():
+        cout = unite.get("tier") or unite.get("cost") or 1
+        # Certaines unités ont deux entrées (Akali, par exemple) : on garde le coût max.
+        unites[unite["name"]] = max(cout, unites.get(unite["name"], 0))
+    return dict(sorted(unites.items()))  # trié par nom, plus lisible dans le cache
 
 
 # --- 3. Cache ----------------------------------------------------------------
@@ -63,6 +67,8 @@ def _lire_cache():
     cles_attendues = {"version", "langue", "unites"}
     if not isinstance(cache, dict) or not cles_attendues <= cache.keys():
         return None  # pas le format attendu : on fait comme s'il n'y avait pas de cache
+    if not isinstance(cache["unites"], dict):  # ancien format, sans les coûts
+        return None
     return cache
 
 
@@ -78,7 +84,7 @@ def _ecrire_cache(version, unites):
 
 
 def charger_unites():
-    """Renvoie (liste des noms d'unités, numéro du patch).
+    """Renvoie (unités, numéro du patch). unités : dictionnaire nom -> coût en or.
 
     1. On demande à Riot le numéro du dernier patch.
     2. Si le cache correspond déjà à ce patch et à la langue, on l'utilise tel quel.
@@ -109,4 +115,4 @@ def charger_unites():
 if __name__ == "__main__":
     unites, version = charger_unites()
     print(f"Patch {version} : {len(unites)} unités")
-    print(", ".join(unites))
+    print(", ".join(f"{nom} ({cout})" for nom, cout in unites.items()))
