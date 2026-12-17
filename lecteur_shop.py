@@ -4,7 +4,8 @@ Lit le stage-round et les 5 noms d'unités du shop dès que le shop change, suit
 achats, et conseille une compo (avec les pivots possibles) d'après compos.toml.
 
 Lancement :
-python lecteur_shop.py           -> lecture en direct (Ctrl+C pour arrêter)
+python lecteur_shop.py           -> lecture en direct, avec la mini-console à l'écran (Ctrl+C pour arrêter)
+python lecteur_shop.py --sans-overlay  -> lecture en direct, affichage dans la console seulement
 python lecteur_shop.py --calib   -> enregistre les découpes dans le dossier "calib" pour vérifier que les zones tombent bien sur le texte
 """
 
@@ -12,7 +13,9 @@ import difflib
 import re
 import shutil
 import sys
+import threading
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -25,6 +28,7 @@ from PIL import Image, ImageOps
 from commandes import AIDE, commandes_en_attente, demarrer_ecoute, executer
 from compos import charger_compos  # les compos de compos.toml
 from donnees_riot import charger_unites  # liste des unités du set
+from overlay import Overlay  # la mini-console à l'écran
 from score import (  # le score des compos
     Conseiller,
     decrire_inventaire,
@@ -229,6 +233,15 @@ def enregistrer_calibrage(sct, ecran, noms_par_minuscule):
 
 # --- 5. Affichage ------------------------------------------------------------
 
+overlay = None  # la mini-console à l'écran, si elle est ouverte (voir overlay.py)
+
+
+def dire(texte):
+    """Affiche une ligne dans la console, et dans l'overlay s'il est ouvert."""
+    print(texte)
+    if overlay is not None:
+        overlay.ecrire(texte)  # dépose la ligne dans la file de l'overlay
+
 
 def afficher_shop(stage, duree_ms, noms, compo):
     """Affiche la ligne du shop, avec le "macaron" sur les cartes utiles."""
@@ -240,7 +253,7 @@ def afficher_shop(stage, duree_ms, noms, compo):
             cartes.append(f"*{nom}*")
         else:
             cartes.append(nom or "-")
-    print(f"[{stage or '?-?'}] [{duree_ms:.0f} ms] {' | '.join(cartes)}")
+    dire(f"[{stage or '?-?'}] [{duree_ms:.0f} ms] {' | '.join(cartes)}")
 
 
 def afficher_conseil(stage, conseil, inventaire):
@@ -251,7 +264,7 @@ def afficher_conseil(stage, conseil, inventaire):
     top = " · ".join(
         f"{s.compo.nom} {s.pourcentage:.0f} %" for s in conseil.classement[:3]
     )
-    print(f"    Compos : {top}")
+    dire(f"    Compos : {top}")
 
     details = []
     possedees = decrire_inventaire(compo, inventaire)
@@ -263,10 +276,10 @@ def afficher_conseil(stage, conseil, inventaire):
     ]
     if manquantes:
         details.append(f"il manque {', '.join(manquantes)}")
-    print(f"    → {compo.nom} : {' · '.join(details) or 'rien encore'}")
+    dire(f"    → {compo.nom} : {' · '.join(details) or 'rien encore'}")
 
     if conseil.pivot:
-        print(f"    ⚠ Pivot possible vers {conseil.pivot.compo.nom} : {conseil.raison}")
+        dire(f"    ⚠ Pivot possible vers {conseil.pivot.compo.nom} : {conseil.raison}")
 
 
 def verifier_compos(compos, unites):
@@ -285,35 +298,14 @@ def verifier_compos(compos, unites):
 # --- 6. Boucle principale ----------------------------------------------------
 
 
-def main():
-    calibrage = "--calib" in sys.argv
-
-    # Les symboles (★, ⚠) passent mal si la sortie n'est pas en UTF-8.
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
-    # Liste des unités du set en cours (téléchargée, ou lue dans le cache) :
-    # dictionnaire nom -> coût en or.
-    unites, version = charger_unites()
-    noms_par_minuscule = indexer_noms(unites)
-    print(f"Patch {version} : {len(unites)} unités connues.")
-
-    compos = charger_compos()
-    verifier_compos(compos, unites)
-    conseiller = Conseiller(compos, couts=unites)
-    suivi = SuiviPartie()
-    print(f"{len(compos)} compos chargées depuis compos.toml.")
-
+def lire_en_boucle(unites, noms_par_minuscule, conseiller, suivi):
+    """Boucle de lecture : capture, OCR, suivi des achats, conseil. Tourne sans fin."""
+    # mss doit être utilisé dans le thread qui l'a créé : on le crée donc ici.
     with mss.MSS() as sct:
         ecran = sct.monitors[1]  # écran principal (0 = tous les écrans réunis)
 
-        if calibrage:
-            print("Passe sur TFT, capture dans 5 secondes...")
-            time.sleep(5)
-            enregistrer_calibrage(sct, ecran, noms_par_minuscule)
-            return
-
-        print("Lecture du shop... (Ctrl+C pour arrêter)")
-        print(f"{AIDE} (tape-les ici, puis Entrée)")
+        dire("Lecture du shop... (Ctrl+C pour arrêter)")
+        dire(f"{AIDE} (tape-les ici, puis Entrée)")
         file_commandes = demarrer_ecoute()  # thread qui attend tes commandes
 
         precedente = None  # signature de la dernière bande lue
@@ -332,7 +324,7 @@ def main():
                 # C'est ce thread-ci, et lui seul, qui modifie l'inventaire.
                 commandes = commandes_en_attente(file_commandes)
                 for commande in commandes:
-                    print(f"    {executer(commande, suivi, unites)}")
+                    dire(f"    {executer(commande, suivi, unites)}")
                 if commandes and suivi.shop:
                     conseil = conseiller.analyser(suivi.inventaire, suivi.shop, stage)
                     afficher_conseil(stage, conseil, suivi.inventaire)
@@ -370,7 +362,7 @@ def main():
                 # et on voit que le lecteur tourne même si le shop ne change pas.
                 if stage and stage != dernier_stage_affiche:
                     dernier_stage_affiche = stage
-                    print(f"──────── {stage} ────────")
+                    dire(f"──────── {stage} ────────")
 
                 # On ne réagit que si les noms sont différents des derniers vus.
                 if noms is None or noms == derniers_noms:
@@ -399,23 +391,79 @@ def main():
                     # on signale juste qu'on a retrouvé le jeu.
                     if noms == dernier_affiche and not evenements:
                         if revient:
-                            print("(de retour en jeu, shop inchangé)")
+                            dire("(de retour en jeu, shop inchangé)")
                         time.sleep(INTERVALLE)
                         continue
                     dernier_affiche = noms
                     conseil = conseiller.analyser(suivi.inventaire, noms, stage)
                     afficher_shop(stage, duree_ms, noms, conseil.suivie.compo)
                     for evenement in evenements:
-                        print(f"    {evenement}")
+                        dire(f"    {evenement}")
                     afficher_conseil(stage, conseil, suivi.inventaire)
                 else:
                     # Aucune unité reconnue : le jeu n'est pas à l'écran
                     # (ou les 5 cartes ont été achetées).
                     for evenement in evenements:
-                        print(f"    {evenement}")
-                    print("(shop vide ou pas à l'écran)")
+                        dire(f"    {evenement}")
+                    dire("(shop vide ou pas à l'écran)")
 
                 time.sleep(INTERVALLE)
+
+
+def lire_en_boucle_protegee(*arguments):
+    """Lance la boucle de lecture et signale une éventuelle erreur dans l'overlay."""
+    try:
+        lire_en_boucle(*arguments)
+    # On attrape volontairement toutes les erreurs : dans un thread, une erreur non
+    # attrapée arrête le thread sans bruit, et on ne la verrait pas derrière le jeu.
+    except Exception as erreur:  # noqa: BLE001
+        dire(f"Erreur : {erreur}")
+        traceback.print_exc()
+
+
+def main():
+    """Prépare tout, puis lance la lecture et la mini-console (ou le calibrage)."""
+    calibrage = "--calib" in sys.argv
+
+    # Les symboles (★, ⚠) passent mal si la sortie n'est pas en UTF-8.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    # Liste des unités du set en cours (téléchargée, ou lue dans le cache) :
+    # dictionnaire nom -> coût en or.
+    unites, version = charger_unites()
+    noms_par_minuscule = indexer_noms(unites)
+    print(f"Patch {version} : {len(unites)} unités connues.")
+
+    compos = charger_compos()
+    verifier_compos(compos, unites)
+    conseiller = Conseiller(compos, couts=unites)
+    suivi = SuiviPartie()
+    print(f"{len(compos)} compos chargées depuis compos.toml.")
+
+    if calibrage:
+        with mss.MSS() as sct:
+            ecran = sct.monitors[1]  # écran principal (0 = tous les écrans réunis)
+            print("Passe sur TFT, capture dans 5 secondes...")
+            time.sleep(5)
+            enregistrer_calibrage(sct, ecran, noms_par_minuscule)
+        return
+
+    arguments = (unites, noms_par_minuscule, conseiller, suivi)
+    if "--sans-overlay" in sys.argv:
+        # Tout dans ce thread, affichage dans la console seulement.
+        lire_en_boucle(*arguments)
+        return
+
+    # Tkinter exige que la fenêtre vive dans le thread principal : c'est donc la
+    # lecture du shop qui part dans un thread à part.
+    global overlay  # on remplit la variable "overlay" du module (utilisée par dire())
+    overlay = Overlay()
+    lecteur = threading.Thread(
+        target=lire_en_boucle_protegee, args=arguments, daemon=True
+    )
+    lecteur.start()
+    overlay.lancer()  # bloque jusqu'à la fermeture (Ctrl+C dans la console)
+    print("\nArrêt.")
 
 
 if __name__ == "__main__":

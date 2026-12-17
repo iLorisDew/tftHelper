@@ -108,6 +108,19 @@ joues pas, ajoute les tiennes. Il servira à recommander une compo d'après le s
   différence. Pas de pivot tant que tu n'as presque rien investi dans ta compo.
 - Tous les réglages (poids, seuils de pivot…) sont en haut de `score.py`.
 
+### Mini-console à l'écran
+
+Par défaut, les lignes s'affichent aussi dans une petite fenêtre transparente en haut à gauche de
+l'écran, par-dessus le jeu : plus besoin d'Alt+Tab pour les lire. Les clics passent à travers, la
+fenêtre ne prend jamais le focus. Elle se ferme avec Ctrl+C dans la console.
+
+- Pour la déplacer : **Ctrl+Shift+M**. Elle s'encadre en jaune et devient attrapable : fais-la
+  glisser à la souris, puis Ctrl+Shift+M pour la reverrouiller. Sa position est retenue.
+- Réglages (raccourci, taille, nombre de lignes, transparence, couleurs) : en haut de `overlay.py`.
+- Si la fenêtre n'apparaît pas par-dessus le jeu, mets `OPACITE = 1`.
+- `python lecteur_shop.py --sans-overlay` : console seulement, comme avant.
+- `python overlay.py` : démo de la fenêtre avec des lignes d'exemple.
+
 ### Corriger l'inventaire à la main
 
 Pendant que le lecteur tourne, tu peux taper des commandes dans sa console (puis Entrée) :
@@ -136,20 +149,28 @@ lecteur_shop.py    boucle principale : capture l'écran, lit le shop et le stage
 ├── compos.py        lit compos.toml
 ├── suivi.py         déduit tes achats des lectures successives du shop
 ├── score.py         note les compos, suit ta compo, repère les pivots
-└── commandes.py     commandes tapées dans la console (+galio…)
+├── commandes.py     commandes tapées dans la console (+galio…)
+└── overlay.py       mini-console transparente à l'écran (Tkinter)
 ```
 
 À chaque tour de boucle (toutes les 0,5 s) : capture → si le shop a changé, lecture OCR → mise à
 jour du suivi (achats) → score des compos → affichage.
 
-Le programme utilise deux sortes de threads :
+Le programme fait travailler plusieurs threads (fils d'exécution) en parallèle :
 
-- un **pool de 6 threads** (`ThreadPoolExecutor`) qui lance les 6 lectures Tesseract (5 cartes et
-  le stage) en même temps au lieu de les enchaîner : environ 200 ms au lieu de 700 ;
-- un **thread pour la console**, qui attend tes commandes sans bloquer la boucle. Il ne modifie
-  jamais l'inventaire lui-même : il dépose les commandes dans une file (`queue.Queue`), et la
-  boucle principale les applique. Un seul thread modifie donc les données, ce qui évite les
-  « race conditions » (deux threads qui modifient la même chose en même temps).
+- le **thread principal** fait vivre la mini-console : Tkinter exige que sa fenêtre reste dans le
+  thread qui l'a créée ;
+- la **boucle de lecture** tourne dans son propre thread. Elle dépose ses lignes dans une file
+  (`queue.Queue`) que la fenêtre vient relever toutes les 100 ms ;
+- un **pool de 6 threads** (`ThreadPoolExecutor`) lance les 6 lectures Tesseract (5 cartes et le
+  stage) en même temps au lieu de les enchaîner : environ 200 ms au lieu de 700 ;
+- un **thread pour la console** attend tes commandes sans bloquer la boucle. Il ne modifie jamais
+  l'inventaire lui-même : il dépose les commandes dans une file, et c'est la boucle de lecture qui
+  les applique.
+
+Le principe commun : les threads ne se partagent pas de données qu'ils modifient, ils se passent
+des messages par des files. Un seul thread modifie l'inventaire, un seul touche la fenêtre. Ça
+évite les « race conditions » (deux threads qui modifient la même chose en même temps).
 
 ## Fonctionnement
 
